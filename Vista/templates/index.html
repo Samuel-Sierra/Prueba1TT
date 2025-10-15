@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RealChat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input[type="file"] {
+            margin: 15px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005bb5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tu documento está hecho con chat? . _ 0</h1>
+        <p>Está página web es para saber si un documento pdf está hecho con ayuda de ChatGPT o no. Pero no es una certeza.
+        <br>Tenga en cuenta que un porcentaje alto no asegura la clasificación.
+        </p>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".pdf" required><br>
+            <button type="submit">Clasificar PDF</button>
+        </form>
+        {% if resultado %}
+            <br>
+            <div class="resultado">{{ resultado }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
